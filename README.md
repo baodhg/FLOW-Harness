@@ -2,11 +2,11 @@
 
 [![npm](https://img.shields.io/npm/v/flow-harness)](https://www.npmjs.com/package/flow-harness)
 [![npm downloads](https://img.shields.io/npm/dm/flow-harness)](https://npm-stat.com/charts.html?package=flow-harness)
-[![GitHub stars](https://img.shields.io/github/stars/baodhg/FLOW)](https://github.com/baodhg/FLOW)
-[![CI](https://github.com/baodhg/FLOW/actions/workflows/ci.yml/badge.svg)](https://github.com/baodhg/FLOW/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/baodhg/FLOW-Harness)](https://github.com/baodhg/FLOW-Harness)
+[![CI](https://github.com/baodhg/FLOW-Harness/actions/workflows/ci.yml/badge.svg)](https://github.com/baodhg/FLOW-Harness/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/npm/l/flow-harness)](LICENSE)
 
-English · [Tiếng Việt](https://github.com/baodhg/FLOW/blob/main/docs/README.vi.md)
+English · [Tiếng Việt](https://github.com/baodhg/FLOW-Harness/blob/main/docs/README.vi.md)
 
 A workflow skill pack and CLI for coding agents. FLOW Harness, or FLOW for short, takes an agent from explore through plan and execute to post, and keeps what it learns about each project inside that project.
 
@@ -24,7 +24,7 @@ This is a young project from one maintainer, so here is what you can check for y
 - **Verifiable builds.** Releases are built and published by GitHub Actions with [provenance](https://docs.npmjs.com/generating-provenance-statements/), linking the package to the exact public commit. After installing, run `npm audit signatures` in your project to verify it.
 - **Nothing leaves your machine unless you opt in.** `flow stat` counts which skills you use, per agent: from local Claude Code and Codex history, and for any other agent (Gemini CLI, Antigravity, Cursor, Grok…) from a one-line `flow mark` that each skill runs as it loads. Anonymous sharing of those counts is off by default; `flow stat share preview` shows the exact payload before you turn it on, and `flow stat share forget` deletes what was sent. See [SECURITY.md](SECURITY.md#what-this-tool-touches).
 - **Nothing changes without you seeing it.** The guided setup lists every change before applying it, and `flow install --dry` previews the same work.
-- **Measured, not claimed.** `evals/` runs fixed tasks through a real agent and records tokens, tool calls and pass rate per release; see [evals/results/BASELINE.md](https://github.com/baodhg/FLOW/blob/main/evals/results/BASELINE.md). Between 1.0.4 and 1.1.0 a multi-file feature used 36% fewer input tokens, and the pass rate rose from 15/18 to 18/18.
+- **Measured, not claimed.** `evals/` runs fixed tasks through a real agent and records tokens, tool calls and pass rate per release; see [evals/results/BASELINE.md](https://github.com/baodhg/FLOW-Harness/blob/main/evals/results/BASELINE.md). Between 1.0.4 and 1.1.0 a multi-file feature used 36% fewer input tokens, and the pass rate rose from 15/18 to 18/18.
 - **Easy to try and remove.** `flow install --scope project` affects one repository and stays out of git; `flow uninstall --scope project` removes it again.
 
 See [SECURITY.md](SECURITY.md) for what the tool touches and its limits.

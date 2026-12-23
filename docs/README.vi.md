@@ -4,8 +4,8 @@
 
 [![npm](https://img.shields.io/npm/v/flow-harness)](https://www.npmjs.com/package/flow-harness)
 [![npm downloads](https://img.shields.io/npm/dm/flow-harness)](https://npm-stat.com/charts.html?package=flow-harness)
-[![GitHub stars](https://img.shields.io/github/stars/baodhg/FLOW)](https://github.com/baodhg/FLOW)
-[![CI](https://github.com/baodhg/FLOW/actions/workflows/ci.yml/badge.svg)](https://github.com/baodhg/FLOW/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/baodhg/FLOW-Harness)](https://github.com/baodhg/FLOW-Harness)
+[![CI](https://github.com/baodhg/FLOW-Harness/actions/workflows/ci.yml/badge.svg)](https://github.com/baodhg/FLOW-Harness/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/npm/l/flow-harness)](../LICENSE)
 
 FLOW Harness, gọi tắt FLOW, là bộ skill quy trình cho coding agent, kèm công cụ dòng lệnh `flow`. Bộ này đưa agent đi qua điều tra, kế hoạch, thi hành, đóng việc, và giữ kiến thức của từng dự án ngay trong dự án đó.
