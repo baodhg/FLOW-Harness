@@ -6,11 +6,11 @@
   "author": "baodhg",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/baodhg/FLOW.git"
+    "url": "git+https://github.com/baodhg/FLOW-Harness.git"
   },
-  "homepage": "https://github.com/baodhg/FLOW#readme",
+  "homepage": "https://github.com/baodhg/FLOW-Harness#readme",
   "bugs": {
-    "url": "https://github.com/baodhg/FLOW/issues"
+    "url": "https://github.com/baodhg/FLOW-Harness/issues"
   },
   "keywords": [
     "agent-skills",
