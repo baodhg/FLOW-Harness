@@ -40,5 +40,5 @@ Quay lại bàn giao một thay đổi đã merge: phần hậu merge của `flo
 - Quy ước repo (ngôn ngữ, nhánh, chú thích, commit, PR): [references/conventions.md](references/conventions.md)
 - Hỏi người dùng, mẫu câu hỏi, xin duyệt: [references/asking.md](references/asking.md)
 - Người dùng sửa cách làm: skill `flow-learn` ngay. Việc song song: skill `flow-worktree`.
-- Skill khác — vào dự án: `flow-init`, `flow-sync` · chất lượng: `flow-test`, `flow-review`, `flow-runbook` · kiến thức: `flow-context`, `flow-learn` · hỗ trợ: `flow-worktree`, `flow-secrets`, `flow-report`, `flow-sessions` · chuyên đề: `blender-craft`.
+- Skill khác — vào dự án: `flow-init`, `flow-sync` · chất lượng: `flow-test`, `flow-review`, `flow-runbook` · kiến thức: `flow-context`, `flow-learn` · hỗ trợ: `flow-worktree`, `flow-secrets`, `flow-report`, `flow-sessions`, `flow-handoff` · chuyên đề: `blender-craft`.
 - Lệnh của repo thắng lệnh của bộ skill.

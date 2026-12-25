@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "task": { "id": "renew-loan", "goal": "Cho phép gia hạn sách một lần.", "status": "in_progress" },
+  "source": {
+    "agent": "library-helper",
+    "project": "library",
+    "worktree": "library-renew",
+    "branch": "feat/renew-loan",
+    "commit": "abcdef0123456789abcdef0123456789abcdef01",
+    "state": "dirty"
+  },
+  "decisions": ["Tính hạn mới từ ngày hẹn trả cũ."],
+  "constraints": ["Giữ nguyên ngày hẹn trả khi từ chối gia hạn."],
+  "completed": ["Đã thêm phép tính ngày hẹn trả."],
+  "in_progress": ["Đã viết test gia hạn lần hai, chưa sửa điều kiện từ chối."],
+  "pending": ["Kiểm tra sách quá hạn."],
+  "files": ["src/loan.js", "test/loan.test.js"],
+  "attempts": ["Chỉ kiểm tra hạn trả vẫn cho phép gia hạn lần hai."],
+  "verification": [
+    { "check": "Gia hạn lần hai", "result": "failed", "reference": "worktree:library-renew" }
+  ],
+  "unknowns": ["Chưa xác minh quy tắc áp dụng cho sách quá hạn."],
+  "omissions": [],
+  "next": "Đối chiếu test đang đỏ với điều kiện từ chối trong src/loan.js."
+}
