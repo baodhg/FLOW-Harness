@@ -200,6 +200,7 @@ Invoke a skill with `/flow-x` in Claude Code, `/flow:x` in Gemini CLI and `/prom
 |---|---|---|---|---|
 | `flow-worktree` | Two or more lines of work share a repository | "run these in parallel", "hotfix while this is open" | `flow wt new`, `flow wt done` | the step for each line of work |
 | `flow-report` | You need a report of real work done | "daily report", "standup", "weekly summary" | `flow report collect` | — |
+| `flow-handoff` | Passing unfinished work between agents with a reviewed checkpoint | "hand this task over", "recover my work" | `flow handoff check` | the current workflow step |
 | `flow-sessions` | Finding a session of another agent, or handing work over when quota runs out | "find my last Codex session", "continue in Claude" | `flow sessions` | the step the session was in |
 
 **Specialist**

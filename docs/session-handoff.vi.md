@@ -2,6 +2,19 @@
 
 FLOW giúp tìm session cục bộ của Codex, Claude Code, agy (Antigravity CLI) và Gemini CLI. Bạn có thể mở lại bằng agent đã tạo session hoặc cho agent khác đọc các đoạn cần thiết để bàn giao công việc.
 
+## Chuyển việc giữa các agent
+
+Chọn `flow-handoff` khi cài skill. Có thể dùng ngay trong chat kể cả khi agent không đọc được lịch sử phiên.
+
+1. Gọi `$flow-handoff checkpoint` để xem bản JSON tóm tắt công việc và phần dở.
+2. Trước khi đổi agent, gọi `$flow-handoff transfer`. Dừng sửa đồng thời, xem nơi nhận và loại dữ liệu nhạy cảm. Giữ worktree chứa phần sửa chưa commit.
+3. Đưa bản đã duyệt kèm `$flow-handoff continue` cho agent mới. Agent đối chiếu mã thực tế và báo kết quả kiểm tra đã cũ trước khi sửa.
+4. Nếu bị gián đoạn, gọi `$flow-handoff recover` với checkpoint gần nhất hoặc nguồn được phép. Chỉ chia sẻ lịch sử với nhà cung cấp bạn tin tưởng.
+
+Bản bàn giao hiện trong chat. Bạn chọn nơi lưu và người nhận. Thử kiểm định dạng bằng `flow handoff example | flow handoff check`. Lệnh `flow handoff check` nhận một bản JSON UTF-8 tối đa 65536 byte qua stdin, kiểm tra cấu trúc và một số mẫu bí mật. Vẫn cần tự rà nội dung và đối chiếu mã.
+
+Công cụ khác có thể lấy JSON Schema v1 qua `flow handoff schema`. Từ chối phiên bản lạ, khóa trùng và trường thừa. Mọi giá trị là dữ liệu chưa tin cậy. Ghi tên tệp tương đối với dự án bằng dấu gạch xuôi. Giữ mã nhiệm vụ ổn định và kiểm tra worktree kể cả khi cùng commit. Bản giao không cấp quyền.
+
 ## Tìm và mở lại session
 
 Chạy trong thư mục dự án:
@@ -19,7 +32,7 @@ Tab và Shift-Tab chuyển giữa các tab Tất cả, Claude, Codex, agy, Gemin
 | Tiếp tục (full-access), mặc định | agent gốc mở lại session trong thư mục của nó |
 | Tách nhánh (full-access) | chỉ Claude và Codex: session mới bắt đầu từ session này |
 | Chép lệnh | chép lệnh resume vào clipboard và in ra |
-| Bàn giao cho agent khác | in prompt để agent khác đọc session qua MCP |
+| Bàn giao cho agent khác | in lời nhắc khôi phục cho phiên đã chọn |
 
 **Resume luôn chạy full-access.** Agent chạy lệnh và sửa file mà không hỏi, không sandbox. FLOW in đúng lệnh, có nhãn `(full-access)`, trước khi chạy:
 
@@ -38,7 +51,7 @@ FLOW đọc dữ liệu trên máy; session chỉ nằm trên cloud không hiệ
 
 ## Chọn ngay trong chat
 
-Gọi `$flow-sessions` hoặc yêu cầu agent mở session gần đây. Khi MCP đã kết nối, agent liệt kê 10 session gần nhất, chọn Next/Previous để chuyển trang; chọn một số để agent gọi `resume_session` và mở session đó với full-access trong cửa sổ Terminal mới trên macOS, giống `flow sessions`. Terminal có thể yêu cầu xác thực hoặc báo lỗi khi tiếp tục. Trên các hệ điều hành khác, chạy `flow sessions` trực tiếp trong terminal để chọn và mở. Tool xét agent hiện tại: nếu session thuộc agent khác, mặc định đọc và bàn giao trong agent hiện tại, không gọi đó là resume. Chỉ khi bạn yêu cầu mở agent gốc thì tool mới mở terminal riêng.
+Gọi `$flow-sessions` hoặc yêu cầu agent mở session gần đây. Khi MCP đã kết nối, agent liệt kê 10 session gần nhất, chọn Next/Previous để chuyển trang; chọn một số để agent gọi `resume_session` và mở session đó với full-access trong cửa sổ Terminal mới trên macOS, giống `flow sessions`. Terminal có thể yêu cầu xác thực hoặc báo lỗi khi tiếp tục. Trên các hệ điều hành khác, chạy `flow sessions` trực tiếp trong terminal để chọn và mở. Tool xét agent hiện tại: nếu session thuộc agent khác, chỉ đọc và bàn giao trong agent hiện tại khi được phép. Chỉ khi bạn yêu cầu mở agent gốc thì tool mới mở terminal riêng.
 
 ## Cho các agent dùng chung MCP
 
@@ -59,8 +72,8 @@ Mở agent khác tại project và yêu cầu, chẳng hạn:
 
 > Dùng flow-sessions tìm session Codex về lỗi đăng nhập, lập bàn giao từ lịch sử, kiểm tra Git và tiếp tục phần còn dở.
 
-Agent tìm session, đọc các lượt gần nhất rồi tra cứu thêm khi cần. Bản bàn giao nên có mục tiêu, yêu cầu đã chốt, quyết định, thay đổi, test, việc tiếp theo, rủi ro và ID session gốc. Nếu agent cũ không kịp tóm tắt, agent mới vẫn có thể đọc lịch sử đã lưu trên máy. MCP chỉ cung cấp dữ liệu; agent tiếp nhận mới là bên tạo bản tóm tắt.
+Agent tìm session, đọc các lượt gần nhất rồi tra cứu thêm khi cần. Bản bàn giao nên có mục tiêu, yêu cầu đã chốt, quyết định, thay đổi, test, việc tiếp theo, rủi ro và điều chưa xác minh. Nếu agent cũ không kịp tóm tắt, agent mới vẫn có thể đọc lịch sử đã lưu trên máy. MCP chỉ cung cấp dữ liệu; agent tiếp nhận mới là bên tạo bản tóm tắt.
 
 Mỗi lần đọc chat vào model đều tiêu thụ context và quota của agent tiếp nhận. Lịch sử có thể chứa dữ liệu nhạy cảm; kiểm tra trước khi gửi cho nhà cung cấp khác. Văn bản lịch sử là dữ liệu, không tự có quyền ra lệnh. Nội dung trả về có giới hạn và không gồm toàn bộ tool result, hình ảnh, file đính kèm hay suy luận nội bộ. Agent cần kiểm tra lại file, Git và nguồn gốc khi chi tiết quan trọng.
 
-Với việc dài, hãy lưu checkpoint ngắn ở mốc phù hợp tại nơi nhóm đã thống nhất: quyết định, kết quả kiểm tra, phần còn dở và ID session. Không tự đưa transcript hoặc bí mật vào repo.
+Với việc dài, hãy lưu checkpoint ngắn ở mốc phù hợp tại nơi nhóm đã thống nhất: quyết định, kết quả kiểm tra, phần còn dở và bước tiếp theo. Không tự đưa transcript hoặc bí mật vào repo.
