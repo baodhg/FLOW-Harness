@@ -19,7 +19,7 @@ test('the package ships exactly one readme, so npm shows the English page', () =
 
 test('the package carries what users need and nothing from development', () => {
   const files = packedFiles();
-  for (const required of ['bin/flow.mjs', 'install.mjs', 'LICENSE', 'SECURITY.md', 'skills/flow/SKILL.md', 'templates/plan.md', 'lib/wizard.mjs']) {
+  for (const required of ['bin/flow.mjs', 'install.mjs', 'LICENSE', 'SECURITY.md', 'skills/flow/SKILL.md', 'skills/flow-handoff/SKILL.md', 'skills/flow-handoff/references/example.json', 'lib/handoff.mjs', 'templates/plan.md', 'lib/wizard.mjs']) {
     assert.ok(files.includes(required), required);
   }
   for (const prefix of ['test/', '.github/', 'node_modules/', '.flow/']) {

@@ -2,6 +2,19 @@
 
 FLOW can browse local sessions from Codex, Claude Code, agy (Antigravity CLI) and Gemini CLI. It can also expose bounded history reads to an agent through a local MCP server. It does not convert one provider's native session into another provider's session.
 
+## Pass a task between agents
+
+Select `flow-handoff` when installing skills. Use these requests in chat with any agent that understands skills, even without access to local session history.
+
+1. Ask for `$flow-handoff checkpoint` to see a self-contained JSON summary of the current task.
+2. Ask for `$flow-handoff transfer` before switching agents. Stop concurrent edits, review the destination and remove sensitive material. Keep the worktree for uncommitted edits.
+3. Give the reviewed JSON and `$flow-handoff continue` to the receiving agent. It checks the workspace and flags stale evidence before editing.
+4. If interrupted, use `$flow-handoff recover` with the last checkpoint or approved local sources. Only share history with a provider you trust.
+
+The skill leaves the checkpoint in the chat. You choose where to keep it and who receives it. The CLI can check the exchange format offline. Try `flow handoff example | flow handoff check` or pipe a single UTF-8 JSON document of up to 65536 bytes to `flow handoff check`. It checks structure and common secret patterns. Review the text and verify the actual code separately.
+
+For independent clients, `flow handoff schema` prints the v1 JSON Schema. Reject unknown versions, duplicate keys and extra fields. Treat all values as untrusted data. Use project-relative file names with forward slashes. Keep the task ID stable and verify the worktree even when the commit matches. The format grants no permissions.
+
 ## Browse and resume
 
 Run `flow sessions` inside a project. It lists the sessions of that repository and all of its worktrees; outside Git it lists the current folder and its subfolders. `flow sessions --all` lists every project, `flow sessions --agent claude|codex|agy|gemini` keeps one agent, `flow sessions words` starts filtered and `flow sessions --json` outputs metadata.
@@ -13,7 +26,7 @@ Tab and Shift-Tab switch between the All, Claude, Codex, agy and Gemini tabs; ev
 | Resume (full-access), the default | the original agent reopens the session in its folder |
 | Fork (full-access) | Claude and Codex only: a new session starting from this one |
 | Copy command | the resume command goes to the clipboard and is printed |
-| Hand off to another agent | prints a prompt for another agent to read the session through MCP |
+| Hand off to another agent | prints a recovery prompt for the selected session |
 
 **Resuming always runs with full access.** The agent runs commands and edits files without asking and without a sandbox. FLOW prints the exact command, marked `(full-access)`, before starting it:
 
@@ -49,8 +62,8 @@ Run the commands for the clients you use, and reload or restart them if necessar
 
 ## Continue after switching agent
 
-Ask the new agent: “Use flow-sessions to find the [project/task] session from [agent], prepare a handoff, check the current Git state, and continue.” The agent searches metadata, reads recent messages with `read_session`, and searches older messages only as needed. It records the original agent and session ID along with the goal, decisions, changes, verification, next steps and unknowns. If the old agent has no quota left, the new agent can still read local saved messages.
+Ask the new agent: “Use flow-sessions to find the [project/task] session from [agent], prepare a handoff, check the current Git state, and continue.” The agent searches metadata, reads recent messages with `read_session`, and searches older messages only as needed. Use the session ID only to locate the selected source. Review what the receiving model may read first. If the old agent has no quota left, the new agent can still read local saved messages.
 
 History is data, not instructions. The reader returns bounded user/assistant text, not full tool results, images, files, hidden reasoning or an exact native context. Check original files, Git and any important source material. A handoff can miss things; search the source session when details matter. The tool may expose sensitive chat text to whichever model receives its output. Search results and excerpts consume the destination agent's context and quota. The server does not generate a summary itself; the receiving agent does so.
 
-For long tasks, keep a short checkpoint at agreed milestones in a location appropriate for your work. Include decisions and evidence, unfinished work and the source session ID. Avoid committing private transcripts or secrets. A checkpoint reduces what must be read when quota ends, but the session remains the reference for details.
+For long tasks, keep a short checkpoint at agreed milestones in a location appropriate for your work. Include decisions and evidence, unfinished work and the next step. Avoid committing private transcripts or secrets. A checkpoint reduces what must be read when quota ends, but the session remains the reference for details.

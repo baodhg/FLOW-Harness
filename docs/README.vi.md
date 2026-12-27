@@ -185,6 +185,7 @@ Gọi skill: Claude Code `/flow-x`, Gemini `/flow:x`, Codex `/prompts:flow-x`. A
 |---|---|---|---|---|
 | `flow-worktree` | Từ hai luồng việc trở lên trên cùng một repo | "chạy song song", "sửa gấp giữa chừng" | `flow wt new`, `flow wt done` | bước của từng luồng |
 | `flow-report` | Cần báo cáo việc đã làm thật | "báo cáo ngày", "standup", "tổng kết tuần" | `flow report collect` | — |
+| `flow-handoff` | Bàn giao phần dở bằng checkpoint đã xem lại | "bàn giao việc này", "khôi phục công việc" | `flow handoff check` | bước đang dở |
 | `flow-sessions` | Tìm session của agent khác, hoặc bàn giao khi hết quota | "tìm session Codex lúc nãy", "làm tiếp bằng Claude" | `flow sessions` | bước mà session đang dở |
 
 **Chuyên đề**
