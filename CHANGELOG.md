@@ -2,6 +2,18 @@
 
 Theo định dạng [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) và đánh số theo [SemVer](https://semver.org/spec/v2.0.0.html). Trước 1.0.0, bản MINOR có thể chứa thay đổi phá vỡ và sẽ được ghi rõ ở đây.
 
+## [1.8.0](https://github.com/baodhg/FLOW-Harness/compare/v1.7.1...v1.8.0) (2026-12-27)
+
+
+### Features
+
+* **handoff:** carry unfinished tasks across coding agents ([#93](https://github.com/baodhg/FLOW-Harness/issues/93)) ([2d4065b](https://github.com/baodhg/FLOW-Harness/commit/2d4065b9ca23913b792d584ebb1a83f8ebf1530c))
+
+
+### Bug Fixes
+
+* point package and docs links to the renamed FLOW-Harness repository ([#92](https://github.com/baodhg/FLOW-Harness/issues/92)) ([cb5c63b](https://github.com/baodhg/FLOW-Harness/commit/cb5c63be0c3456b322326b73825cd580409ec1c6))
+
 ## [1.7.1](https://github.com/baodhg/FLOW-Harness/compare/v1.7.0...v1.7.1) (2026-12-12)
 
 
