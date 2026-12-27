@@ -4,7 +4,7 @@
 
 ## Report a vulnerability
 
-Please do not open a public issue. Report privately through [GitHub vulnerability reporting](https://github.com/baodhg/FLOW/security/advisories/new). Include the version, steps to reproduce and the impact. Do not send real keys or personal data in the report.
+Please do not open a public issue. Report privately through [GitHub vulnerability reporting](https://github.com/baodhg/FLOW-Harness/security/advisories/new). Include the version, steps to reproduce and the impact. Do not send real keys or personal data in the report.
 
 This project is maintained by one person in their spare time, so there is no guaranteed response time. Confirmed vulnerabilities are fixed in the latest release and noted in the [changelog](CHANGELOG.md). Please keep a report private until a fix is available, so that disclosure is coordinated.
 
@@ -26,6 +26,6 @@ The secret scanner and hooks are a safety net, not a security boundary. They can
 
 ## Chính sách bảo mật
 
-Đừng mở issue công khai khi báo lỗ hổng. Hãy [báo riêng qua GitHub](https://github.com/baodhg/FLOW/security/advisories/new), kèm phiên bản, cách tái hiện và ảnh hưởng, và đừng gửi khoá hay dữ liệu thật.
+Đừng mở issue công khai khi báo lỗ hổng. Hãy [báo riêng qua GitHub](https://github.com/baodhg/FLOW-Harness/security/advisories/new), kèm phiên bản, cách tái hiện và ảnh hưởng, và đừng gửi khoá hay dữ liệu thật.
 
 Dự án do một người duy trì trong thời gian rảnh nên không cam kết thời gian phản hồi. Lỗ hổng được xác nhận sẽ được vá ở bản mới nhất và ghi trong [nhật ký thay đổi](CHANGELOG.md). Vui lòng giữ kín báo cáo cho tới khi có bản vá. Chỉ bản phát hành mới nhất được hỗ trợ.
